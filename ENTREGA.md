@@ -50,10 +50,10 @@ Tocar código no es reserva.
 
 ## 4. Control de integración
 
-El flujo [.github/workflows/verificar.yml](.github/workflows/verificar.yml) corre [Herramientas/verificar.sh](Herramientas/verificar.sh) en `ubuntu-latest`. El repositorio es público, así que usa runners de GitHub y nunca los propios. Controla tres cosas:
-- la sintaxis de los scripts de bash;
-- que los enlaces relativos de los Markdown lleven a un archivo que existe;
-- que no haya tokens versionados.
+El flujo [.github/workflows/verificar.yml](.github/workflows/verificar.yml) corre [Herramientas/verificar.sh](Herramientas/verificar.sh) en `ubuntu-latest`. El repositorio es público, así que usa runners de GitHub y nunca los propios. Si no corre dentro de un repositorio git, falla en lugar de pasar en vacío. Controla tres cosas:
+- la sintaxis de los scripts de shell: los `*.sh` y los que empiezan con un shebang de bash o sh;
+- que los enlaces relativos de los Markdown lleven a un archivo que existe dentro del repositorio. Lee los enlaces en línea y las definiciones de referencia, y saltea los bloques de código y el código en línea. En `PROMPTs/`, que los agentes no editan (§5), un enlace roto es un aviso y no una falla;
+- que no haya secretos con forma conocida: tokens de GitHub (`ghp_`, `gho_`, `ghu_`, `ghs_`, `ghr_`, `github_pat_`), claves de Anthropic (`sk-ant-`) y claves privadas PEM.
 
 ## 5. La carpeta PROMPTs
 
